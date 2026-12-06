@@ -48,6 +48,8 @@ func (r Rule) Validate() error {
 		return fmt.Errorf("%w: limit must be positive, got %d", ErrInvalidRule, r.Limit)
 	case r.Window < time.Millisecond:
 		return fmt.Errorf("%w: window must be at least 1ms, got %s", ErrInvalidRule, r.Window)
+	case r.Window%time.Millisecond != 0:
+		return fmt.Errorf("%w: window must be a whole number of milliseconds, got %s", ErrInvalidRule, r.Window)
 	case r.Burst < 0:
 		return fmt.Errorf("%w: burst must not be negative, got %d", ErrInvalidRule, r.Burst)
 	}

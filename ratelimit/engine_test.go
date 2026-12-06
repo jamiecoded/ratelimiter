@@ -38,6 +38,8 @@ func TestEngineErrors(t *testing.T) {
 	for _, r := range []Rule{
 		{Algorithm: TokenBucket, Limit: 0, Window: time.Second},
 		{Algorithm: TokenBucket, Limit: 1, Window: 0},
+		{Algorithm: TokenBucket, Limit: 1, Window: 1500 * time.Microsecond},
+		{Algorithm: SlidingWindowCounter, Limit: 1, Window: time.Second / 3},
 		{Algorithm: TokenBucket, Limit: 1, Window: time.Second, Burst: -1},
 	} {
 		if _, err := e.Allow(ctx, "k", r); !errors.Is(err, ErrInvalidRule) {
