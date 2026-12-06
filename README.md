@@ -7,7 +7,7 @@ Distributed rate limiting for Go, backed by Redis. Work in progress: step 1 of 9
 | `algorithm` | Behaviour | Redis state per key |
 |---|---|---|
 | `token_bucket` | Bursts up to `Burst` (default `Limit`), refills at `Limit / Window` | 1 hash: `tokens`, `ts` |
-| `sliding_window` | Approximates a true sliding window by weighting the previous window's count | 1 hash: `start`, `cur`, `prev` |
+| `sliding_window` | Approximates a true sliding window by weighting the previous window's count | 1 hash: `start`, `cur`, `prev`, `win` |
 
 Each algorithm is one Lua script (`ratelimit/scripts/`) that reads the clock with Redis `TIME` and does the read, check and write atomically. Every script touches a single hash-tagged key, so it works on Redis Cluster.
 

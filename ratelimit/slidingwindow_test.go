@@ -136,3 +136,25 @@ func TestRetryAfterIsSufficient(t *testing.T) {
 		})
 	}
 }
+
+// Changing a key's window (e.g. on config reload) must keep the requests it
+// already made instead of handing out a fresh quota at the next rollover.
+func TestSlidingWindowKeepsCountWhenWindowChanges(t *testing.T) {
+	f := newFakeRedis(t)
+	l := NewSlidingWindow(f.rdb)
+	perSecond := Rule{Algorithm: SlidingWindowCounter, Limit: 10, Window: time.Second}
+	perMinute := Rule{Algorithm: SlidingWindowCounter, Limit: 10, Window: time.Minute}
+
+	f.advance(30500 * time.Millisecond)
+	for i := 0; i < 10; i++ {
+		mustAllow(t, l, "k", perSecond, 1)
+	}
+	if mustAllow(t, l, "k", perMinute, 1).Allowed {
+		t.Fatal("allowed right after switching to a longer window")
+	}
+	// Just past the next minute boundary, the 10 earlier requests still weigh ~9.98.
+	f.advance(29600 * time.Millisecond)
+	if res := mustAllow(t, l, "k", perMinute, 1); res.Allowed {
+		t.Fatalf("allowed after the minute rolled over: %+v", res)
+	}
+}
