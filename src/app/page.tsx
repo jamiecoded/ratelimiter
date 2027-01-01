@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp, Layers, ShieldCheck, Timer } from "lucide-react";
 import { CodeShowcase } from "@/components/CodeShowcase";
+import { HeroBackground } from "@/components/HeroBackground";
 import { Navbar } from "@/components/Navbar";
 import { RateLimiterPlayground } from "@/components/RateLimiterPlayground";
 import { useSmoothScroll } from "@/components/SmoothScroll";
@@ -71,17 +72,13 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen bg-black text-zinc-100">
-      {/* Subtle monochrome radial backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.08),transparent)]"
-      />
-
       <Navbar />
 
       <main>
         {/* Hero */}
-        <section className="relative mx-auto max-w-6xl px-6 pb-20 pt-24 sm:pt-32">
+        <section className="relative overflow-hidden">
+          <HeroBackground />
+          <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-24 sm:pt-32">
           <div className="max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 font-mono text-[11px] text-zinc-400">
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
@@ -135,6 +132,7 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
           </div>
         </section>
 
